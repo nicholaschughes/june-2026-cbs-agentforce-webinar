@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en"
+  data-feedback-repo="nicholaschughes/june-2026-cbs-agentforce-webinar"
+  data-deck-name="Agentforce Webinar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build Your First Agentforce Agent · June 2026 Webinar</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="components.css" />
+  <link rel="stylesheet" href="animation.css" />
+  <link rel="stylesheet" href="animation-interactions.css" />
+  <style>
+    :root {
+      --accent:   #066AFE;
+      --accent-l: #00B3FF;
+    }
+
+    html, body { height: 100%; overflow: hidden; }
+
+    .slide-deck {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+    }
+    .slide {
+      position: absolute;
+      inset: 0;
+      overflow-y: auto;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .slide.active { opacity: 1; pointer-events: all; }
+
+    .cobrand-pill {
+      position: fixed;
+      top: 20px;
+      left: 28px;
+      background: rgba(255,255,255,0.9);
+      border-radius: 40px;
+      padding: 8px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 200;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+      backdrop-filter: blur(4px);
+    }
+    .cobrand-divider { width:1px; height:22px; background:#E5E5E5; }
+
+    .section-label {
+      position: fixed;
+      top: 24px;
+      right: 32px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(0,30,91,0.28);
+      z-index: 100;
+    }
+
+    .slide-controls {
+      position: fixed;
+      bottom: 20px;
+      right: 24px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 200;
+    }
+    .slide-btn {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--gray-200);
+      background: var(--white);
+      color: var(--text);
+      font-size: 13px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-card);
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .slide-btn:hover { background: var(--sf-blue); color: #fff; border-color: var(--sf-blue); }
+    .slide-btn:disabled { opacity: 0.3; cursor: default; }
+    .slide-counter {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      min-width: 32px;
+      text-align: center;
+    }
+
+    .slide-dots {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 5px;
+      z-index: 200;
+    }
+    .dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--gray-200);
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .dot.active {
+      background: var(--sf-blue);
+      transform: scale(1.4);
+    }
+
+    .slide-body {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 72px 48px 100px;
+    }
+    .slide-hero { padding-top: 0; }
+    .slide-hero .hero { min-height: 100vh; display: flex; align-items: center; }
+    .slide-hero .hero-inner { width: 100%; }
+
+    .slide-closing .slide-body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .slide-closing .closing-inner { width: 100%; }
+  </style>
+</head>
+<body>
+
+  <!-- ─── COBRAND PILL ────────────────────────────────────────── -->
+  <div class="cobrand-pill">
+    <img src="assets/logos/Salesforce-Corporate-Logo-Cloud-RBG.svg" width="28" height="28" alt="Salesforce" />
+    <div class="cobrand-divider"></div>
+    <span style="font-size:12px;font-weight:700;color:var(--sf-navy);letter-spacing:0.02em;">Agentforce Webinar</span>
+  </div>
+
+  <!-- ─── SLIDE DECK ─────────────────────────────────────────── -->
+  <div class="slide-deck">
+
+    <!-- SLIDE 1 · Hero -->
+    <div class="slide slide-hero active" data-section="">
+      <div class="hero">
+        <div class="hero-inner">
+          <div>
+            <div class="hero-eyebrow" data-animate="fade-up" data-anim-delay="0">Agentforce · Build · Deploy · Scale</div>
+            <h1 data-animate="fade-up" data-anim-delay="80">Your first working agent —<br/><em>live in your org today.</em></h1>
+            <p class="hero-sub" data-animate="fade-up" data-anim-delay="160">The hardest part about deploying Agentforce isn't the technology — it's deciding where to start and aligning your stakeholders on the business goals your agents will advance. This session changes that.</p>
+          </div>
+          <div class="hero-kpi">
+            <div class="hero-kpi-card" data-animate="scale-in" data-anim-delay="300">
+              <div class="hkc-val"><span data-countup="83">83</span>%</div>
+              <div class="hkc-label">of customers expect immediate engagement — not next-business-day</div>
+            </div>
+            <div class="hero-kpi-card" data-animate="scale-in" data-anim-delay="360">
+              <div class="hkc-val"><span data-countup="1">1</span> <span style="font-size:18px;color:rgba(255,255,255,0.5);">day</span></div>
+              <div class="hkc-label">to deploy a working agent in a configured Salesforce org</div>
+            </div>
+            <div class="hero-kpi-card" data-animate="scale-in" data-anim-delay="420">
+              <div class="hkc-val"><span data-countup="40">40</span>%</div>
+              <div class="hkc-label">of routine service interactions handled by an agent — no escalation</div>
+            </div>
+            <div class="hero-kpi-card" data-animate="scale-in" data-anim-delay="480">
+              <div class="hkc-val"><span data-countup="3">3</span><span style="font-size:22px;color:rgba(255,255,255,0.75);">×</span></div>
+              <div class="hkc-label">faster resolution when agents handle tier-1 queries end-to-end</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2 · Why Now -->
+    <div class="slide" data-section="Why Now">
+      <div class="slide-body">
+        <div class="eyebrow" data-animate="fade-up" data-anim-delay="0">Why Now</div>
+        <div class="section-title" data-animate="fade-up" data-anim-delay="60">Four forces that make this<br/>the moment to act on agents</div>
+        <div class="section-sub" data-animate="fade-up" data-anim-delay="120">Customer expectations have moved. The platform is ready. The cost of waiting is measurable.</div>
+        <div class="card-grid-2">
+          <div class="card card-accent-blue" data-animate="scale-in" data-anim-delay="180">
+            <div class="card-icon">
+              <img src="assets/icons/2d/Contact Center.png" width="28" height="28" alt="Service Cloud" />
+            </div>
+            <div class="card-title">Self-service is now the default expectation</div>
+            <div class="card-body">83% of customers expect immediate engagement — and 72% will switch providers after one poor service experience. <strong>Human-only support can no longer meet the volume or the expectation.</strong></div>
+          </div>
+          <div class="card card-accent-blue" data-animate="scale-in" data-anim-delay="240">
+            <div class="card-icon">
+              <img src="assets/icons/2d/Agentforce.svg" width="28" height="28" alt="Agentforce" />
+            </div>
+            <div class="card-title">Agentforce is production-ready today</div>
+            <div class="card-body">Agentforce is generally available — not a beta, not a roadmap item. Agent Builder, Topics, Actions, and Reasoning are live in your org right now. <strong>There is no better time to start than this session.</strong></div>
+          </div>
+          <div class="card card-accent-accent" data-animate="scale-in" data-anim-delay="300">
+            <div class="card-icon">
+              <img src="assets/icons/2d/Data Cloud.png" width="28" height="28" alt="Data Cloud" />
+            </div>
+            <div class="card-title">Your org already has what agents need</div>
+            <div class="card-body">Cases, knowledge articles, contact records, flows — the data and processes agents act on are already in Salesforce. <strong>You don't need new infrastructure. You need a starting point.</strong></div>
+          </div>
+          <div class="card card-accent-accent" data-animate="scale-in" data-anim-delay="360">
+            <div class="card-icon">
+              <img src="assets/icons/2d/Agentforce.svg" width="28" height="28" alt="Agentforce" />
+            </div>
+            <div class="card-title">Teams that build now will lead in 12 months</div>
+            <div class="card-body">Agent capability compounds. A team that deploys their first agent today has 12 months of learning, iteration, and expansion before those who wait. <strong>The first-mover window on institutional AI knowledge is open now.</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 3 · The Gap -->
+    <div class="slide" data-section="The Gap">
+      <div class="slide-body">
+        <div class="eyebrow eyebrow-accent" data-animate="fade-up" data-anim-delay="0">The Gap</div>
+        <div class="section-title" data-animate="fade-up" data-anim-delay="60">Where most teams are stuck —<br/>and where this session takes you</div>
+        <div class="section-sub" data-animate="fade-up" data-anim-delay="120">The gap isn't technical. It's the distance between exploring agents and deploying them.</div>
+        <div class="compare-wrap">
+          <div class="compare-head" data-animate="fade-in" data-anim-delay="180">
+            <div class="compare-head-col today">Where teams are today</div>
+            <div class="compare-head-col tomorrow">Where you leave today</div>
+          </div>
+          <div class="compare-row" data-animate="fade-up-sm" data-anim-delay="240">
+            <div class="compare-cell today"><strong>Stuck in POC limbo.</strong> Agents have been demoed and discussed — nothing has shipped to production. Every attempt stalls on scope, approvals, or unclear ownership.</div>
+            <div class="compare-cell tomorrow"><strong>A clear use case shortlist.</strong> You leave with a prioritised list of 2–3 use cases, scored against deployment readiness and business impact — and a plan to build the first one this week.</div>
+          </div>
+          <div class="compare-row" data-animate="fade-up-sm" data-anim-delay="320">
+            <div class="compare-cell today"><strong>No shared mental model.</strong> Admins and developers are working from different assumptions about what Agentforce is, how Topics work, and what Actions can do — slowing every conversation.</div>
+            <div class="compare-cell tomorrow"><strong>A shared architecture picture.</strong> Teams align on exactly how Topics, Instructions, and Actions connect — and who is responsible for each layer of an agent deployment.</div>
+          </div>
+          <div class="compare-row" data-animate="fade-up-sm" data-anim-delay="400">
+            <div class="compare-cell today"><strong>Initial deployments stalled.</strong> Agents that launched haven't gained traction — low user engagement, unresolved edge cases, or implementation issues that never got fixed post-go-live.</div>
+            <div class="compare-cell tomorrow"><strong>Confidence to go and build.</strong> You understand the key decision points, the common failure modes, and the deployment checklist — so the next attempt ships and sticks.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 4 · Connected Stack -->
+    <div class="slide" data-section="How Agents Work">
+      <div class="slide-body">
+        <div class="eyebrow" data-animate="fade-up" data-anim-delay="0">How Agents Work</div>
+        <div class="section-title" data-animate="fade-up" data-anim-delay="60">Five layers. One agent.<br/>From data to autonomous action.</div>
+        <div class="section-sub" data-animate="fade-up" data-anim-delay="120">Every working Agentforce deployment connects these layers. Understanding the stack is the first step to building on it.</div>
+        <div class="stack-wrap" data-animate="fade-up" data-anim-delay="180">
+          <div class="sl-layer sl-layer-01">
+            <div class="sl-label">Customer Data</div>
+            <div class="sl-pills">
+              <span class="sl-pill">Sales Cloud</span>
+              <span class="sl-pill">Service Cloud</span>
+              <span class="sl-pill">Cases &amp; Contacts</span>
+              <span class="sl-pill">Knowledge Articles</span>
+            </div>
+            <div class="sl-desc">The records and processes agents reason over — already in your org.</div>
+          </div>
+          <div class="sl-layer sl-layer-02">
+            <div class="sl-label">Data Cloud</div>
+            <div class="sl-pills">
+              <span class="sl-pill">Unified Profiles</span>
+              <span class="sl-pill">Grounding Data</span>
+              <span class="sl-pill">Segmentation</span>
+            </div>
+            <div class="sl-desc">Enriches agent context with unified customer data — agents know who they're talking to.</div>
+          </div>
+          <div class="sl-layer sl-layer-03">
+            <div class="sl-label">Agent Actions</div>
+            <div class="sl-pills">
+              <span class="sl-pill">Flow Actions</span>
+              <span class="sl-pill">Apex Actions</span>
+              <span class="sl-pill">MuleSoft APIs</span>
+              <span class="sl-pill">Platform Actions</span>
+            </div>
+            <div class="sl-desc">What the agent can do — each Action is a discrete, testable capability.</div>
+          </div>
+          <div class="sl-layer sl-layer-04">
+            <div class="sl-label">Agent Builder</div>
+            <div class="sl-pills">
+              <span class="sl-pill">Topics</span>
+              <span class="sl-pill">Instructions</span>
+              <span class="sl-pill">Guardrails</span>
+              <span class="sl-pill">Testing</span>
+            </div>
+            <div class="sl-desc">Where admins and developers configure agent behaviour — no custom code required for most use cases.</div>
+          </div>
+          <div class="sl-layer sl-layer-06">
+            <div class="sl-label">Agent Surfaces</div>
+            <div class="sl-pills">
+              <span class="sl-pill">Experience Cloud</span>
+              <span class="sl-pill">Slack</span>
+              <span class="sl-pill">Embedded Chat</span>
+              <span class="sl-pill">Einstein Copilot</span>
+            </div>
+            <div class="sl-desc">Where your users and customers interact with the agent — one agent, many surfaces.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 5 · AI in Action (typewriter chat simulation) -->
+    <div class="slide" data-section="Agent in Action">
+      <div class="slide-body">
+        <div class="eyebrow" data-animate="fade-up" data-anim-delay="0">Agent in Action</div>
+        <div class="section-title" data-animate="fade-up" data-anim-delay="60">Service deflection —<br/>watch the agent resolve a query end-to-end.</div>
+        <div class="section-sub" data-animate="fade-up" data-anim-delay="120" style="margin-bottom:40px;">A customer asks about their order status. The agent queries the record, updates the case, and closes the interaction — without a human touch.</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;" data-animate="fade-up" data-anim-delay="180">
+          <!-- Chat simulation -->
+          <div style="background:var(--sf-navy);border-radius:12px;padding:28px;">
+            <div style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:16px;">Agentforce · Service Agent</div>
+            <div class="chat-wrap" id="s5-chat">
+              <div class="chat-msg user" id="s5-user">
+                <div class="type-stack">
+                  <span class="type-ghost">Hi — my order #84421 hasn't arrived. It was due three days ago.</span>
+                  <span class="type-live" id="s5-user-live"></span>
+                </div>
+              </div>
+              <div class="chat-bot-label" id="s5-bot-label" style="opacity:0;padding-left:4px;">Agentforce · Service Agent</div>
+              <div class="chat-msg bot" id="s5-bot" style="width:100%;">
+                <div class="type-stack">
+                  <span class="type-ghost">Hi there — let me pull up order #84421 and check what's happening for you right now.</span>
+                  <span class="type-live" id="s5-bot-live"></span>
+                </div>
+                <div style="margin-top:12px;" id="s5-steps"></div>
+              </div>
+            </div>
+          </div>
+          <!-- Action stream -->
+          <div>
+            <div style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--sf-blue);margin-bottom:16px;">Agent Actions · Executing</div>
+            <div id="s5-canvas" style="display:flex;flex-direction:column;gap:8px;"></div>
+            <div id="s5-complete" style="margin-top:20px;opacity:0;transition:opacity 0.5s ease;">
+              <div style="display:flex;align-items:center;gap:10px;padding:14px 18px;background:rgba(6,165,154,0.08);border:1px solid rgba(6,165,154,0.25);border-radius:8px;">
+                <div style="width:10px;height:10px;border-radius:50%;background:var(--teal);flex-shrink:0;"></div>
+                <div style="font-size:13px;font-weight:600;color:var(--teal);">Resolved · Case closed · No human escalation</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:28px;display:flex;gap:10px;" data-animate="fade-up" data-anim-delay="260">
+          <button class="anim-play-btn" id="s5-play">&#9654; Play</button>
+          <button class="anim-reset-btn" id="s5-reset">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 6 · Beachheads -->
+    <div class="slide" data-section="Start Here">
+      <div class="slide-body">
+        <div class="eyebrow" data-animate="fade-up" data-anim-delay="0">Start Here</div>
+        <div class="section-title" data-animate="fade-up" data-anim-delay="60">Two use cases that prove<br/>the model in 90 days.</div>
+        <div class="section-sub" data-animate="fade-up" data-anim-delay="120">Both are buildable today with a standard Salesforce org. No Apex required for the first iteration. Both deliver measurable deflection within 4 weeks of go-live.</div>
+        <div class="card-grid-2">
+          <div class="beach-card" data-animate="scale-in" data-anim-delay="200">
+            <div class="bc-head">
+              <div class="bc-icon" style="background:rgba(2,42,192,0.08);">
+                <img src="assets/icons/2d/Contact Center.png" width="28" height="28" alt="Service Cloud" />
+              </div>
+              <div class="bc-meta">
+                <div class="bc-title">Service Deflection Agent</div>
+                <div class="bc-sub">Tier-1 query resolution without escalation</div>
+              </div>
+              <div class="bc-badge" style="background:rgba(2,42,192,0.08);color:var(--sf-blue);border:1px solid rgba(2,42,192,0.15);">Phase 1</div>
+            </div>
+            <div class="bc-body">
+              <div class="bc-use-case">
+                <div class="bc-dot" style="background:var(--sf-blue);"></div>
+                <div>
+                  <div class="bc-uc-title">Before: cases queue up, humans triage</div>
+                  <div class="bc-uc-desc">Agents spend 60–70% of their time on repetitive, answerable queries — order status, account updates, policy lookups — that never needed a human in the first place.</div>
+                </div>
+              </div>
+              <div class="bc-use-case">
+                <div class="bc-dot" style="background:var(--accent);"></div>
+                <div>
+                  <div class="bc-uc-title">After: agent resolves, case closes automatically</div>
+                  <div class="bc-uc-desc">The Agentforce agent queries the record, takes the action, updates the case, and closes the interaction. Human agents focus on the 30% that actually needs them.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="beach-card" data-animate="scale-in" data-anim-delay="300">
+            <div class="bc-head">
+              <div class="bc-icon" style="background:rgba(6,106,254,0.08);">
+                <img src="assets/icons/2d/Agentforce.svg" width="28" height="28" alt="Agentforce" />
+              </div>
+              <div class="bc-meta">
+                <div class="bc-title">Internal Knowledge Agent</div>
+                <div class="bc-sub">Employee HR and IT query resolution</div>
+              </div>
+              <div class="bc-badge" style="background:rgba(6,106,254,0.08);color:var(--accent);border:1px solid rgba(6,106,254,0.2);">Phase 1</div>
+            </div>
+            <div class="bc-body">
+              <div class="bc-use-case">
+                <div class="bc-dot" style="background:var(--sf-blue);"></div>
+                <div>
+                  <div class="bc-uc-title">Before: employees interrupt HR and IT teams</div>
+                  <div class="bc-uc-desc">Leave policies, IT provisioning steps, onboarding checklists — internal queries consume team capacity that should be focused on complex or escalated needs.</div>
+                </div>
+              </div>
+              <div class="bc-use-case">
+                <div class="bc-dot" style="background:var(--accent);"></div>
+                <div>
+                  <div class="bc-uc-title">After: agent answers from the knowledge base instantly</div>
+                  <div class="bc-uc-desc">The agent is grounded on your internal knowledge articles and Salesforce data. Employees get answers in seconds via Slack or Experience Cloud — no ticket, no wait.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 7 · Scale Story -->
+    <div class="slide" data-section="Where This Goes">
+      <div class="slide-body">
+        <div class="eyebrow" data-animate="fade-up" data-anim-delay="0">Where This Goes</div>
+        <div class="section-title" data-animate="fade-up" data-anim-delay="60">Three expansions that turn<br/>one agent into an enterprise capability</div>
+        <div class="section-sub" data-animate="fade-up" data-anim-delay="120">The first agent proves the model. These three extensions multiply the return on everything you've already built.</div>
+        <div class="card-grid-3">
+          <div class="scale-card" data-animate="scale-in" data-anim-delay="200">
+            <div class="sc-num" style="color:var(--accent)">01</div>
+            <div class="sc-title">Multi-channel deployment</div>
+            <div class="sc-body">One agent configuration surfaces across Experience Cloud, Slack, and embedded chat simultaneously — your investment compounds across every channel your customers use.</div>
+          </div>
+          <div class="scale-card" data-animate="scale-in" data-anim-delay="300">
+            <div class="sc-num" style="color:var(--accent)">02</div>
+            <div class="sc-title">Data Cloud grounding</div>
+            <div class="sc-body">When you connect Data Cloud, agents reason over unified customer profiles — not just individual records. Personalisation and context accuracy improve with every interaction.</div>
+          </div>
+          <div class="scale-card" data-animate="scale-in" data-anim-delay="400">
+            <div class="sc-num" style="color:var(--accent)">03</div>
+            <div class="sc-title">Multi-agent orchestration</div>
+            <div class="sc-body">Complex queries hand off between specialist agents — a triage agent routes, a billing agent resolves, a fulfilment agent closes. Your first agent becomes the foundation of a network.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 8 · Proof -->
+    <div class="slide" data-section="The Evidence">
+      <div class="slide-body">
+        <div class="eyebrow" data-animate="fade-up" data-anim-delay="0">The Evidence</div>
+        <div class="section-title" data-animate="fade-up" data-anim-delay="60" style="margin-bottom:32px;">What Salesforce customers<br/>are seeing in production.</div>
+        <div class="proof-wrap" data-animate="fade-up" data-anim-delay="120">
+          <div>
+            <div class="proof-eyebrow">Salesforce State of Service · 2025</div>
+            <div class="proof-quote">"High-performing service organisations are 2.8× more likely to have deployed AI agents than their underperforming counterparts — and they're seeing 32% lower cost-per-resolution as a direct result."</div>
+            <p class="proof-desc">Salesforce's global State of Service research tracks 5,500 service professionals across 30 countries. The gap between AI-enabled and AI-inactive teams is widening every year. <strong>The organisations that move now are building a structural cost and quality advantage — not just a productivity gain.</strong></p>
+            <div class="proof-source">Source: Salesforce State of Service 2025 · 5,500 respondents · 30 countries</div>
+          </div>
+          <div class="proof-stats">
+            <div class="proof-stat" data-animate="scale-in" data-anim-delay="220">
+              <div class="proof-stat-val"><span>40</span>%</div>
+              <div class="proof-stat-label">of tier-1 queries handled without escalation</div>
+            </div>
+            <div class="proof-stat" data-animate="scale-in" data-anim-delay="300">
+              <div class="proof-stat-val"><span>3</span>×</div>
+              <div class="proof-stat-label">faster resolution — tier-1 handled end-to-end</div>
+            </div>
+            <div class="proof-stat" data-animate="scale-in" data-anim-delay="380">
+              <div class="proof-stat-val"><span>32</span>%</div>
+              <div class="proof-stat-label">lower cost-per-resolution in AI-enabled orgs</div>
+            </div>
+            <div class="proof-stat" data-animate="scale-in" data-anim-delay="460">
+              <div class="proof-stat-val"><span>1</span> <span style="font-size:16px;color:rgba(255,255,255,0.5);">day</span></div>
+              <div class="proof-stat-label">to a working agent in a configured org</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 9 · Roadmap -->
+    <div class="slide" data-section="Your Build Plan">
+      <div class="slide-body">
+        <div class="eyebrow" data-animate="fade-up" data-anim-delay="0">Your Build Plan</div>
+        <div class="section-title" data-animate="fade-up" data-anim-delay="60">First agent live in 90 days.<br/>Enterprise-scale in 12 months.</div>
+        <div class="section-sub" data-animate="fade-up" data-anim-delay="120">The path is proven. Every step builds on the one before — no throwaway work, no dead ends.</div>
+        <div class="card-grid-2">
+          <div class="phase-card" data-animate="scale-in" data-anim-delay="200">
+            <div class="phase-head">
+              <div class="phase-badge" style="background:rgba(2,42,192,0.08);color:var(--sf-blue);border:1px solid rgba(2,42,192,0.15);">Phase 1 · 0–90 days</div>
+              <div>
+                <div class="phase-title">Build &amp; validate</div>
+                <div class="phase-timeline">First agent live, measured, iterated</div>
+              </div>
+            </div>
+            <div class="phase-body">
+              <div class="phase-item">
+                <div class="phase-item-dot" style="background:var(--sf-blue);"></div>
+                <div><div class="phase-item-title">Use case selected and scoped</div><div class="phase-item-desc">Choose from your shortlist. Define the Topics, Actions, and success metric before you build.</div></div>
+              </div>
+              <div class="phase-item">
+                <div class="phase-item-dot" style="background:var(--sf-blue);"></div>
+                <div><div class="phase-item-title">Agent configured in Agent Builder</div><div class="phase-item-desc">Topics and Instructions set up, Actions tested, guardrails in place — deployed to a sandbox first, then production.</div></div>
+              </div>
+              <div class="phase-item">
+                <div class="phase-item-dot" style="background:var(--sf-blue);"></div>
+                <div><div class="phase-item-title">Go-live and iteration loop started</div><div class="phase-item-desc">First agent in production with deflection rate tracked — weekly review cycle refines Instructions based on real conversations.</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="phase-card" data-animate="scale-in" data-anim-delay="320">
+            <div class="phase-head">
+              <div class="phase-badge" style="background:rgba(6,106,254,0.08);color:var(--accent);border:1px solid rgba(6,106,254,0.2);">Phase 2 · 90 days – 12 months</div>
+              <div>
+                <div class="phase-title">Scale &amp; extend</div>
+                <div class="phase-timeline">More use cases, more channels, more data</div>
+              </div>
+            </div>
+            <div class="phase-body">
+              <div class="phase-item">
+                <div class="phase-item-dot" style="background:var(--accent);"></div>
+                <div><div class="phase-item-title">Second agent from the shortlist deployed</div><div class="phase-item-desc">Apply the same build pattern to your next use case — knowledge base grounding, internal employee queries, or sales assist.</div></div>
+              </div>
+              <div class="phase-item">
+                <div class="phase-item-dot" style="background:var(--accent);"></div>
+                <div><div class="phase-item-title">Data Cloud grounding connected</div><div class="phase-item-desc">Unified profiles give agents richer context — personalisation and resolution accuracy improve at scale without additional configuration effort.</div></div>
+              </div>
+              <div class="phase-item">
+                <div class="phase-item-dot" style="background:var(--accent);"></div>
+                <div><div class="phase-item-title">Multi-agent orchestration introduced</div><div class="phase-item-desc">Specialist agents hand off between each other — your first agent becomes the front door to a network that handles the full customer journey.</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 10 · Closing -->
+    <div class="slide slide-closing" data-section="Next Steps">
+      <div class="slide-body">
+        <div class="closing-inner">
+          <h2 data-animate="fade-up" data-anim-delay="0">You have everything you need<br/>to build your first agent.<br/>Start this week.</h2>
+          <p data-animate="fade-up" data-anim-delay="100">The platform is ready. Your data is already there. The only decision left is where to start — and you just made it.</p>
+          <div class="closing-steps" data-animate="fade-up" data-anim-delay="200">
+            <div class="c-step primary">Follow the Build Guide — set up your first agent in your sandbox this week</div>
+            <div class="c-arrow">→</div>
+            <div class="c-step">Deploy to production — go live with your first use case within 90 days</div>
+            <div class="c-arrow">→</div>
+            <div class="c-step">Your agents handling 40% of tier-1 volume — automatically, every day</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 11 · Thank You -->
+    <div class="slide" data-section="">
+      <div style="min-height:100vh;background:var(--grad-evening);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 48px;position:relative;">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--sf-blue-l);"></div>
+
+        <div data-animate="scale-in" data-anim-delay="0" style="margin-bottom:40px;">
+          <img src="assets/logos/Salesforce-Corporate-Logo-Cloud-RBG.svg" width="64" height="64" alt="Salesforce" style="opacity:0.85;" />
+        </div>
+
+        <div data-animate="fade-up" data-anim-delay="100">
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--sf-blue-l);margin-bottom:20px;">Agentforce Webinar · June 2026</div>
+          <h1 style="font-family:var(--font-display);font-size:clamp(40px,5vw,72px);font-weight:400;color:#fff;line-height:1.05;letter-spacing:-0.025em;margin-bottom:24px;">Thank you.</h1>
+          <p style="font-size:18px;color:rgba(255,255,255,0.65);max-width:520px;margin:0 auto 48px;line-height:1.6;">Questions? We'll be in the chat. The Build Guide lands in your inbox after this session.</p>
+        </div>
+
+        <div data-animate="fade-up" data-anim-delay="200" style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-bottom:56px;">
+          <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:12px;padding:20px 28px;min-width:180px;">
+            <div style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:8px;">This Week</div>
+            <div style="font-size:14px;font-weight:600;color:#fff;">Follow the Build Guide</div>
+            <div style="font-size:12px;color:rgba(255,255,255,0.45);margin-top:4px;">Agent live in your sandbox</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:12px;padding:20px 28px;min-width:180px;">
+            <div style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:8px;">Within 90 Days</div>
+            <div style="font-size:14px;font-weight:600;color:#fff;">First agent in production</div>
+            <div style="font-size:12px;color:rgba(255,255,255,0.45);margin-top:4px;">Deflection rate tracked and improving</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:12px;padding:20px 28px;min-width:180px;">
+            <div style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:8px;">Time to First Agent</div>
+            <div style="font-family:var(--font-display);font-size:28px;font-weight:400;color:var(--sf-blue-l);">1 day</div>
+            <div style="font-size:12px;color:rgba(255,255,255,0.45);margin-top:4px;">in a configured Salesforce org</div>
+          </div>
+        </div>
+
+        <div data-animate="fade-up" data-anim-delay="300" style="max-width:640px;border-top:1px solid rgba(255,255,255,0.12);padding-top:40px;">
+          <div style="font-size:13px;color:rgba(255,255,255,0.4);letter-spacing:0.04em;">Designed by Decktools · Built by <a href="https://www.linkedin.com/in/milestoolin/" target="_blank" rel="noopener" style="color:rgba(255,255,255,0.55);text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.2);transition:color 0.15s,border-color 0.15s;" onmouseover="this.style.color='#fff';this.style.borderColor='rgba(255,255,255,0.6)'" onmouseout="this.style.color='rgba(255,255,255,0.55)';this.style.borderColor='rgba(255,255,255,0.2)'">Miles Toolin</a></div>
+        </div>
+
+        <div style="position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--sf-blue),var(--sf-blue-l),var(--teal-l));"></div>
+      </div>
+    </div>
+
+  </div><!-- /slide-deck -->
+
+  <!-- ─── NAVIGATION CONTROLS ────────────────────────────────── -->
+  <div class="section-label" id="section-label"></div>
+  <div class="slide-dots" id="dots"></div>
+
+  <div class="slide-controls">
+    <button class="slide-btn" id="prev" title="Previous (←)">&#8592;</button>
+    <span class="slide-counter" id="counter">1 / 11</span>
+    <button class="slide-btn" id="next" title="Next (→)">&#8594;</button>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const dotsEl = document.getElementById('dots');
+    const counterEl = document.getElementById('counter');
+    const prevBtn = document.getElementById('prev');
+    const nextBtn = document.getElementById('next');
+    const sectionLabel = document.getElementById('section-label');
+    let current = 0;
+
+    slides.forEach((_, i) => {
+      const d = document.createElement('div');
+      d.className = 'dot' + (i === 0 ? ' active' : '');
+      d.addEventListener('click', () => go(i));
+      dotsEl.appendChild(d);
+    });
+
+    function go(n) {
+      slides[current].classList.remove('active');
+      document.querySelectorAll('.dot')[current].classList.remove('active');
+      current = Math.max(0, Math.min(n, slides.length - 1));
+      slides[current].classList.add('active');
+      slides[current].scrollTop = 0;
+      document.querySelectorAll('.dot')[current].classList.add('active');
+      counterEl.textContent = `${current + 1} / ${slides.length}`;
+      sectionLabel.textContent = slides[current].dataset.section || '';
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === slides.length - 1;
+    }
+
+    prevBtn.addEventListener('click', () => go(current - 1));
+    nextBtn.addEventListener('click', () => go(current + 1));
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') go(current + 1);
+      if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   go(current - 1);
+    });
+
+    go(0);
+  </script>
+
+  <script src="animation.js"></script>
+
+  <script>
+  /* ─── Slide 5 · AI in Action — Service Deflection agent ──────────── */
+  (() => {
+    const ACTIONS = [
+      { label: 'Query Order #84421',       platform: 'Sales Cloud',    color: 'var(--sf-blue-l)' },
+      { label: 'Check shipping status',    platform: 'Flow Action',    color: 'var(--sf-blue)' },
+      { label: 'Identify 3-day delay',     platform: 'Agent Reasoning',color: 'var(--accent)' },
+      { label: 'Initiate re-shipment',     platform: 'Platform Action',color: 'var(--teal)' },
+      { label: 'Send confirmation email',  platform: 'Messaging',      color: 'var(--sf-blue-l)' },
+      { label: 'Update case status',       platform: 'Service Cloud',  color: 'var(--sf-blue)' },
+      { label: 'Close case automatically', platform: 'Agentforce',     color: 'var(--teal-l)' },
+    ];
+
+    const seq = makeSequence();
+    const userEl   = document.getElementById('s5-user');
+    const userLive = document.getElementById('s5-user-live');
+    const botLabel = document.getElementById('s5-bot-label');
+    const botEl    = document.getElementById('s5-bot');
+    const botLive  = document.getElementById('s5-bot-live');
+    const stepsEl  = document.getElementById('s5-steps');
+    const canvasEl = document.getElementById('s5-canvas');
+    const complete = document.getElementById('s5-complete');
+
+    function resetS5() {
+      seq.abort();
+      userEl.classList.remove('show');
+      botEl.classList.remove('show');
+      botLabel.style.opacity = '0';
+      userLive.textContent = '';
+      botLive.textContent = '';
+      stepsEl.innerHTML = '';
+      canvasEl.innerHTML = '';
+      complete.style.opacity = '0';
+      document.getElementById('s5-play').disabled = false;
+    }
+
+    document.getElementById('s5-play').addEventListener('click', function() {
+      this.disabled = true;
+      seq.run(async (guard) => {
+        userEl.classList.add('show');
+        await guard(300);
+        await typeInto(userLive, 'Hi — my order #84421 hasn\'t arrived. It was due three days ago.');
+        await guard(500);
+
+        botLabel.style.opacity = '1';
+        botEl.classList.add('show');
+        await guard(300);
+        await typeInto(botLive, 'Hi there — let me pull up order #84421 and check what\'s happening for you right now.');
+        await guard(400);
+
+        for (const action of ACTIONS) {
+          const row = document.createElement('div');
+          row.className = 'build-row';
+          row.innerHTML = `<span class="build-dot"></span><span style="font-weight:600;color:var(--body);">${action.label}</span> <span style="color:var(--muted);">→ ${action.platform}</span>`;
+          stepsEl.appendChild(row);
+          await guard(40);
+          row.classList.add('show');
+
+          const card = document.createElement('div');
+          card.style.cssText = `display:flex;align-items:center;gap:10px;padding:10px 14px;background:#fff;border:1px solid var(--gray-200);border-left:3px solid ${action.color};border-radius:8px;opacity:0;transform:translateX(8px);transition:all 0.3s ease;`;
+          card.innerHTML = `<div style="font-size:12px;font-weight:600;color:var(--text);">${action.label}</div><div style="font-size:11px;color:var(--muted);margin-left:auto;">${action.platform}</div>`;
+          canvasEl.appendChild(card);
+          await guard(60);
+          card.style.opacity = '1';
+          card.style.transform = 'translateX(0)';
+
+          if (stepsEl.children.length > 1) {
+            stepsEl.children[stepsEl.children.length - 2].classList.add('done');
+          }
+          await guard(300);
+        }
+        if (stepsEl.lastChild) stepsEl.lastChild.classList.add('done');
+        await guard(400);
+        complete.style.opacity = '1';
+      });
+    });
+
+    document.getElementById('s5-reset').addEventListener('click', resetS5);
+  })();
+
+  /* ─── Hero slide — countUp KPIs on enter ─────────────────────────── */
+  (() => {
+    const heroSlide = document.querySelector('.slide-hero');
+    let hasRun = false;
+
+    function runCountUps() {
+      if (hasRun) return;
+      hasRun = true;
+      document.querySelectorAll('[data-countup]').forEach(el => {
+        const target = parseInt(el.dataset.countup, 10);
+        const duration = 1400;
+        const start = performance.now();
+        function step(now) {
+          const t = Math.min((now - start) / duration, 1);
+          const ease = 1 - Math.pow(1 - t, 3);
+          el.textContent = Math.round(ease * target);
+          if (t < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    new MutationObserver(() => {
+      if (heroSlide.classList.contains('active')) runCountUps();
+    }).observe(heroSlide, { attributes: true, attributeFilter: ['class'] });
+
+    if (heroSlide.classList.contains('active')) runCountUps();
+  })();
+  </script>
+
+  <script src="feedback-widget.js"></script>
+</body>
+</html>
